@@ -20,7 +20,7 @@ Dashboard, automatic site changes, ranking predictions, paid keyword volumes, ba
 2. Schema checks: JSON-LD validity, FAQ answers, Offer prices, Organization types, coordinates, logo URL, postal codes. (done)
 2. Schema checks (extruct, free).
 3. Speed checks with PageSpeed Insights (lab data, mobile and desktop). (done)
-4. Keyword ideas (Autocomplete, Trends) and duplicate-keyword detection in Arabic and English.
+4. Keyword ideas (Google Autocomplete) and phrase overlap across pages, Arabic and English. (done; Google Trends deferred, its library is unofficial)
 5. Reports (Markdown and HTML) with a prioritized fix list.
 6. Optional AI summary with fallback.
 7. Portfolio: run on a public demo site, 60-second screen recording, case study README.
