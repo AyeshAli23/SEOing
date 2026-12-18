@@ -102,6 +102,30 @@ The report shows the lab score (out of 100), Largest Contentful Paint (LCP), Cum
 | `cls_poor` | High | CLS over 0.25 |
 | `tbt_high` | Medium | Total Blocking Time over 200 ms (lab proxy for responsiveness) |
 
+## Command 4: keyword ideas
+
+```bash
+toolkit keywords "تتبع المركبات" --lang ar --csv ideas.csv
+toolkit keywords "fleet tracking" --lang en
+```
+
+This asks Google Autocomplete for suggestions on the seed, and on a set of common modifiers (for Arabic: price, best, company, service, software, how to, in Saudi Arabia, Jeddah). It removes duplicates and prints one row per suggestion, with the modifier that found it.
+
+Important limits:
+- Autocomplete is an unofficial endpoint. Google can change or limit it.
+- It gives suggestions, not search volumes or rankings. The tool never states a volume. For volumes, use a paid tool such as Semrush or Ubersuggest, or Keyword Planner.
+- Google Trends is not in v1. Its Python library is unofficial and breaks often.
+
+## Command 5: phrase overlap across your pages
+
+```bash
+toolkit overlap https://example.com/rasid/ https://example.com/tamm/ https://example.com/blog/post-1/
+```
+
+This reads the title, description, and H1 of each page, and lists two-word phrases that appear on two or more pages. Overlap is not always a problem, but if two pages target the same phrase they can compete with each other. Check whether each page has a distinct purpose.
+
+Stopwords (for example "في", "من", "the", "and") are ignored. Robots.txt and the request delay apply here too.
+
 ## Reading the report
 
 Issues are grouped by severity:

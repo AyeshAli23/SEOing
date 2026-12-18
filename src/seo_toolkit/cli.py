@@ -148,3 +148,86 @@ def speed(
     typer.echo(report)
     if report_out:
         report_out.write_text(report, encoding="utf-8")
+
+
+@app.command()
+def keywords(
+    seed: str = typer.Argument(..., help="A topic in Arabic or English, such as 'تتبع المركبات'."),
+    lang: str = typer.Option("ar", "--lang", help="ar or en. Sets the language of suggestions."),
+    delay: float = typer.Option(1.0, "--delay", help="Seconds between suggestion requests."),
+    csv_out: Path | None = typer.Option(None, "--csv", help="Also write the suggestions to CSV."),
+) -> None:
+    """List keyword ideas from Google Autocomplete. Suggestions only, no search volumes."""
+    from seo_toolkit.keywords import keyword_ideas
+
+    if lang not in ("ar", "en"):
+        raise typer.BadParameter("Use ar or en.", param_hint="--lang")
+    client = make_client()
+    ideas = keyword_ideas(client, seed, lang=lang, delay=delay)
+    lines = [
+        f"# Keyword ideas for: {seed}",
+        "",
+        "Source: Google Autocomplete (unofficial). These are suggestions, not search volumes.",
+        "",
+        "| Suggestion | Found with modifier |",
+        "|---|---|",
+    ]
+    lines += [f"| {i.text} | {i.modifier or '(seed only)'} |" for i in ideas]
+    typer.echo("\n".join(lines))
+    if csv_out:
+        import csv
+
+        with csv_out.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["suggestion", "modifier"])
+            writer.writerows((i.text, i.modifier) for i in ideas)
+
+
+@app.command()
+def overlap(
+    urls: list[str] = typer.Argument(..., help="Your page URLs to compare."),
+    delay: float = typer.Option(1.0, "--delay", help="Seconds between page requests."),
+) -> None:
+    """Find phrases that appear on two or more of your pages (possible competition between them)."""
+    from selectolax.lexbor import LexborHTMLParser
+
+    from seo_toolkit.crawl import fetch_html, fetch_robots, robots_allows
+    from seo_toolkit.keywords import shared_phrases
+
+    client = make_client()
+    robots_cache: dict[str, str] = {}
+    pages: dict[str, str] = {}
+    for url in urls:
+        host = url.split("/")[2]
+        if host not in robots_cache:
+            robots_cache[host] = fetch_robots(client, url)
+        if not robots_allows(robots_cache[host], url):
+            typer.echo(f"Skipped (blocked by robots.txt): {url}", err=True)
+            continue
+        status, html = fetch_html(client, url)
+        polite_pause(delay)
+        if status != 200:
+            typer.echo(f"Skipped (status {status}): {url}", err=True)
+            continue
+        tree = LexborHTMLParser(html)
+        title = tree.css_first("title")
+        description = tree.css_first('meta[name="description"]')
+        h1 = tree.css_first("h1")
+        parts = [
+            title.text(strip=True) if title else "",
+            (description.attributes.get("content") or "") if description else "",
+            h1.text(strip=True) if h1 else "",
+        ]
+        pages[url] = " ".join(parts)
+
+    found = shared_phrases(pages, size=2, min_pages=2)
+    lines = [
+        "# Phrase overlap across pages",
+        "",
+        "Phrases in the title, description or H1 of two or more pages. Check whether each page has a distinct purpose.",
+        "",
+        "| Phrase | Pages |",
+        "|---|---|",
+    ]
+    lines += [f"| {phrase} | {', '.join(page_urls)} |" for phrase, page_urls in found[:50]] or ["| none found | |"]
+    typer.echo("\n".join(lines))
