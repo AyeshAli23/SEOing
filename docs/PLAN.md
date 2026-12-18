@@ -17,6 +17,7 @@ Dashboard, automatic site changes, ranking predictions, paid keyword volumes, ba
 ## Phases
 0. Setup: repo, CLI skeleton, tests. (done)
 1. On-page audit with fixture tests, polite crawling and CSV/Markdown reports. (done)
+2. Schema checks: JSON-LD validity, FAQ answers, Offer prices, Organization types, coordinates, logo URL, postal codes. (done)
 2. Schema checks (extruct, free).
 3. Speed checks (PageSpeed Insights API).
 4. Keyword ideas (Autocomplete, Trends) and duplicate-keyword detection in Arabic and English.

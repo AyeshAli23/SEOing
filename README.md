@@ -12,7 +12,7 @@ It does not predict rankings, and it does not invent search volumes. Every numbe
 |---|---|---|
 | 0 | Project setup, CLI, tests | Done |
 | 1 | On-page audit: titles, descriptions, canonicals, noindex, headings, alt text, broken links | Done |
-| 2 | Schema checks: FAQPage, Product/Offer, Organization | Planned |
+| 2 | Schema checks: FAQPage, Product/Offer, Organization | Done |
 | 3 | Speed: PageSpeed Insights and Core Web Vitals | Planned |
 | 4 | Keyword ideas and keyword-stuffing detection, Arabic and English | Planned |
 | 5 | Markdown and HTML reports with a prioritized fix list | Planned |
