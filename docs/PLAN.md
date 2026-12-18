@@ -15,8 +15,8 @@ A CLI that does the repetitive parts of technical SEO and writes a prioritized f
 Dashboard, automatic site changes, ranking predictions, paid keyword volumes, backlink analysis.
 
 ## Phases
-0. Setup: repo, CLI skeleton, tests, CI. (done in this commit)
-1. On-page audit with fixture-based tests.
+0. Setup: repo, CLI skeleton, tests. (done)
+1. On-page audit with fixture tests, polite crawling and CSV/Markdown reports. (done)
 2. Schema checks (extruct, free).
 3. Speed checks (PageSpeed Insights API).
 4. Keyword ideas (Autocomplete, Trends) and duplicate-keyword detection in Arabic and English.

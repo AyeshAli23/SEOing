@@ -1,13 +1,30 @@
+from pathlib import Path
+
 import typer
 
 from seo_toolkit import __version__
+from seo_toolkit.audit import audit_html
+from seo_toolkit.audit.models import Issue, Severity
+from seo_toolkit.crawl import (
+    fetch_html,
+    fetch_robots,
+    find_broken_links,
+    find_links,
+    make_client,
+    polite_pause,
+    robots_allows,
+)
+from seo_toolkit.report import to_csv, to_markdown
 
-app = typer.Typer(help="Technical SEO audits, search data checks and fix lists.")
+app = typer.Typer(
+    help="SEOing: technical SEO audits and prioritized fix lists.",
+    no_args_is_help=True,
+)
 
 
 @app.callback()
 def main() -> None:
-    """SEO Toolkit command group."""
+    """SEOing command group. Run 'toolkit COMMAND --help' for details."""
 
 
 @app.command()
@@ -16,5 +33,68 @@ def version() -> None:
     typer.echo(__version__)
 
 
-if __name__ == "__main__":
-    app()
+@app.command("audit-file")
+def audit_file(
+    path: Path = typer.Argument(..., help="Local HTML file to audit."),
+    url: str = typer.Option(..., "--url", help="The page's public URL, used in the report."),
+    keyword: str | None = typer.Option(None, "--keyword", help="Target phrase to check for stuffing."),
+    csv_out: Path | None = typer.Option(None, "--csv", help="Also write the issues to this CSV file."),
+) -> None:
+    """Audit one saved HTML file. Good for testing before a page goes live."""
+    html = path.read_text(encoding="utf-8")
+    issues = audit_html(html, url, keyword=keyword)
+    typer.echo(to_markdown(issues, pages_checked=1))
+    if csv_out:
+        csv_out.write_text(to_csv(issues), encoding="utf-8")
+
+
+@app.command()
+def audit(
+    urls: list[str] = typer.Argument(..., help="One or more public page URLs."),
+    keyword: str | None = typer.Option(None, "--keyword", help="Target phrase to check for stuffing."),
+    delay: float = typer.Option(1.0, "--delay", help="Seconds to wait between requests."),
+    check_links: bool = typer.Option(False, "--check-links", help="Also test internal links for errors."),
+    csv_out: Path | None = typer.Option(None, "--csv", help="Also write the issues to this CSV file."),
+    report_out: Path | None = typer.Option(None, "--report", help="Also write the Markdown report to this file."),
+) -> None:
+    """Fetch public pages, respecting robots.txt, and run the on-page rules."""
+    client = make_client()
+    issues = []
+    checked = 0
+    robots_cache: dict[str, str] = {}
+
+    for url in urls:
+        host = url.split("/")[2]
+        if host not in robots_cache:
+            robots_cache[host] = fetch_robots(client, url)
+        if not robots_allows(robots_cache[host], url):
+            typer.echo(f"Skipped (blocked by robots.txt): {url}", err=True)
+            continue
+
+        status, html = fetch_html(client, url)
+        polite_pause(delay)
+        if status != 200:
+            typer.echo(f"Skipped (status {status}): {url}", err=True)
+            continue
+
+        checked += 1
+        issues.extend(audit_html(html, url, keyword=keyword))
+
+        if check_links:
+            links = find_links(html, url, host=url.split("/")[2])
+            for link, link_status in find_broken_links(client, links, delay=delay):
+                issues.append(
+                    Issue(
+                        url=url,
+                        rule="broken_link",
+                        severity=Severity.MEDIUM,
+                        message=f"Link to {link} returned status {link_status or 'no response'}.",
+                    )
+                )
+
+    report = to_markdown(issues, pages_checked=checked)
+    typer.echo(report)
+    if report_out:
+        report_out.write_text(report, encoding="utf-8")
+    if csv_out:
+        csv_out.write_text(to_csv(issues), encoding="utf-8")

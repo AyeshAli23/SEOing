@@ -11,7 +11,7 @@ It does not predict rankings, and it does not invent search volumes. Every numbe
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Project setup, CLI, tests | Done |
-| 1 | On-page audit: titles, descriptions, canonicals, noindex, headings, alt text, broken links | Planned |
+| 1 | On-page audit: titles, descriptions, canonicals, noindex, headings, alt text, broken links | Done |
 | 2 | Schema checks: FAQPage, Product/Offer, Organization | Planned |
 | 3 | Speed: PageSpeed Insights and Core Web Vitals | Planned |
 | 4 | Keyword ideas and keyword-stuffing detection, Arabic and English | Planned |
@@ -20,6 +20,11 @@ It does not predict rankings, and it does not invent search volumes. Every numbe
 | 7 | Demo run on a public site and a case study | Planned |
 
 The full plan is in [docs/PLAN.md](docs/PLAN.md).
+
+## Documentation
+
+- [Usage guide](docs/USAGE.md): every command, option, and rule, with examples
+- [دليل الاستخدام بالعربية](docs/USAGE.ar.md)
 
 ## Install
 
@@ -38,7 +43,10 @@ toolkit --help
 toolkit version
 ```
 
-Audit commands arrive in Phase 1.
+Full instructions for every command are in [docs/USAGE.md](docs/USAGE.md).
+
+    toolkit audit-file page.html --url https://example.com/page/
+    toolkit audit https://example.com/ --keyword "تتبع المركبات" --check-links
 
 ## Configuration
 
