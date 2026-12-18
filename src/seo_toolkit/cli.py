@@ -15,7 +15,7 @@ from seo_toolkit.crawl import (
     polite_pause,
     robots_allows,
 )
-from seo_toolkit.report import to_csv, to_markdown
+from seo_toolkit.report import to_csv, to_html, to_markdown
 
 app = typer.Typer(
     help="SEOing: technical SEO audits and prioritized fix lists.",
@@ -40,13 +40,16 @@ def audit_file(
     url: str = typer.Option(..., "--url", help="The page's public URL, used in the report."),
     keyword: str | None = typer.Option(None, "--keyword", help="Target phrase to check for stuffing."),
     csv_out: Path | None = typer.Option(None, "--csv", help="Also write the issues to this CSV file."),
+    html_out: Path | None = typer.Option(None, "--html", help="Also write an HTML report to this file."),
 ) -> None:
     """Audit one saved HTML file. Good for testing before a page goes live."""
-    html = path.read_text(encoding="utf-8")
-    issues = audit_html(html, url, keyword=keyword)
+    page_html = path.read_text(encoding="utf-8")
+    issues = audit_html(page_html, url, keyword=keyword)
     typer.echo(to_markdown(issues, pages_checked=1))
     if csv_out:
         csv_out.write_text(to_csv(issues), encoding="utf-8")
+    if html_out:
+        html_out.write_text(to_html(issues, pages_checked=1), encoding="utf-8")
 
 
 @app.command()
@@ -57,6 +60,7 @@ def audit(
     check_links: bool = typer.Option(False, "--check-links", help="Also test internal links for errors."),
     csv_out: Path | None = typer.Option(None, "--csv", help="Also write the issues to this CSV file."),
     report_out: Path | None = typer.Option(None, "--report", help="Also write the Markdown report to this file."),
+    html_out: Path | None = typer.Option(None, "--html", help="Also write an HTML report to this file."),
 ) -> None:
     """Fetch public pages, respecting robots.txt, and run the on-page rules."""
     client = make_client()
@@ -99,6 +103,8 @@ def audit(
         report_out.write_text(report, encoding="utf-8")
     if csv_out:
         csv_out.write_text(to_csv(issues), encoding="utf-8")
+    if html_out:
+        html_out.write_text(to_html(issues, pages_checked=checked), encoding="utf-8")
 
 
 @app.command()

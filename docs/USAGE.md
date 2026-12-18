@@ -126,6 +126,18 @@ This reads the title, description, and H1 of each page, and lists two-word phras
 
 Stopwords (for example "في", "من", "the", "and") are ignored. Robots.txt and the request delay apply here too.
 
+## Command 6: reports with a fix list
+
+`audit`, `speed`, and `audit-file` can write an HTML report next to the Markdown output:
+
+```bash
+toolkit audit https://example.com/ https://example.com/about/ --html reports/audit.html
+toolkit audit-file page.html --url https://example.com/page/ --html reports/page.html
+toolkit speed https://example.com/ --html reports/speed.html
+```
+
+The report opens in any browser. It starts with a **fix list**: each rule that fired, ranked by impact (high, then medium, then low), then by effort (low first), then by the number of pages affected. Each row shows the rule, the number of pages, and what to change. The effort values (low, medium, high) are estimates set per rule in `src/seo_toolkit/report.py`. They are not measured, so adjust them if they do not match your site.
+
 ## Reading the report
 
 Issues are grouped by severity:

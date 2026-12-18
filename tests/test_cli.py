@@ -65,3 +65,15 @@ def test_audit_file_clean_page_reports_no_high_issues():
     assert result.exit_code == 0
     assert "## High" not in result.output
     assert "## Medium" not in result.output
+
+
+def test_audit_file_writes_html_report(tmp_path):
+    out = tmp_path / "report.html"
+    result = runner.invoke(
+        app,
+        ["audit-file", str(FIXTURES / "missing_meta.html"), "--url", "https://example.com/m/", "--html", str(out)],
+    )
+    assert result.exit_code == 0
+    text = out.read_text(encoding="utf-8")
+    assert text.startswith("<!DOCTYPE html>")
+    assert "title_missing" in text

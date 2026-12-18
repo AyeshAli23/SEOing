@@ -15,7 +15,7 @@ It does not predict rankings, and it does not invent search volumes. Every numbe
 | 2 | Schema checks: FAQPage, Product/Offer, Organization | Done |
 | 3 | Speed: PageSpeed Insights and Core Web Vitals | Done |
 | 4 | Keyword ideas (Autocomplete) and phrase overlap across pages, Arabic and English | Done |
-| 5 | Markdown and HTML reports with a prioritized fix list | Planned |
+| 5 | Markdown and HTML reports with a prioritized fix list | Done |
 | 6 | Optional AI summary, with a rule-based fallback | Planned |
 | 7 | Demo run on a public site and a case study | Planned |
 

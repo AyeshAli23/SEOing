@@ -126,6 +126,18 @@ toolkit overlap https://example.com/rasid/ https://example.com/tamm/ https://exa
 
 الكلمات الشائعة التي لا تحمل معنى (مثل "في" و"من" و"the" و"and") تُتجاهل. تنطبق على هذا الأمر أيضا قواعد robots.txt والانتظار بين الطلبات.
 
+## الأمر السادس: تقارير مع قائمة إصلاحات
+
+يمكن لأوامر `audit` و`speed` و`audit-file` كتابة تقرير HTML إلى جانب مخرجات Markdown:
+
+```bash
+toolkit audit https://example.com/ https://example.com/about/ --html reports/audit.html
+toolkit audit-file page.html --url https://example.com/page/ --html reports/page.html
+toolkit speed https://example.com/ --html reports/speed.html
+```
+
+يفتح التقرير في أي متصفح. يبدأ بـ**قائمة إصلاحات**: كل قاعدة ظهرت في الفحص، مرتبة حسب الأثر (عالٍ ثم متوسط ثم منخفض)، ثم حسب الجهد (الأقل أولاً)، ثم حسب عدد الصفحات المتأثرة. كل صف يعرض القاعدة وعدد الصفحات وما يجب تغييره. قيم الجهد (منخفض ومتوسط وعالٍ) تقديرات محددة لكل قاعدة في `src/seo_toolkit/report.py`، وليست قياسات فعلية، فعدّلها إذا لم تناسب موقعك.
+
 ## قراءة التقرير
 
 تُرتّب المشكلات حسب الأهمية:
