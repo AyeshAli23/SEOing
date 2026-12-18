@@ -140,6 +140,20 @@ Every report starts with a short **summary** built from the audit data only: the
 
 The report opens in any browser. It starts with a **fix list**: each rule that fired, ranked by impact (high, then medium, then low), then by effort (low first), then by the number of pages affected. Each row shows the rule, the number of pages, and what to change. The effort values (low, medium, high) are estimates set per rule in `src/seo_toolkit/report.py`. They are not measured, so adjust them if they do not match your site.
 
+## Command 7: the local website
+
+```bash
+toolkit serve
+```
+
+Open http://127.0.0.1:8000. The site has four forms: Audit, Speed, Keywords and Overlap. It uses the same checks as the commands above.
+
+- It listens on 127.0.0.1 only, so only your computer can reach it. Keep it that way unless you add rate limits and authentication first.
+- It accepts http and https addresses only. It refuses private and local addresses, including redirects that lead to them.
+- It checks at most 10 URLs per request and waits between requests, as the commands do.
+- Speed works best with `PSI_API_KEY` set. Without it, Google often rate-limits requests and the page says so.
+- The interface is in English for now.
+
 ## Reading the report
 
 Issues are grouped by severity:

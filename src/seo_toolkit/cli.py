@@ -246,3 +246,14 @@ def overlap(
     ]
     lines += [f"| {phrase} | {', '.join(page_urls)} |" for phrase, page_urls in found[:50]] or ["| none found | |"]
     typer.echo("\n".join(lines))
+
+
+@app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", "--host", help="Address to listen on. Keep 127.0.0.1 unless you add protection."),
+    port: int = typer.Option(8000, "--port", help="Port to listen on."),
+) -> None:
+    """Run the local website with the audit, speed, keywords and overlap tools."""
+    from seo_toolkit.web import serve as run_server
+
+    run_server(host=host, port=port)
