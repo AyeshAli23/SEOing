@@ -21,7 +21,7 @@ Dashboard, automatic site changes, ranking predictions, paid keyword volumes, ba
 3. Speed checks with PageSpeed Insights (lab data, mobile and desktop). (done)
 4. Keyword ideas (Google Autocomplete) and phrase overlap across pages, Arabic and English. (done; Google Trends deferred, its library is unofficial)
 5. Reports (Markdown and HTML) with a prioritized fix list. (done; effort values are estimates per rule)
-6. Optional AI summary with fallback.
+6. Summary. Rule-based summary built from the audit data (done). The optional AI summary is not built: it needs a paid API key, and the project was asked to run without one.
 7. Portfolio: run on a public demo site, 60-second screen recording, case study README.
 
 ## Definition of done per phase

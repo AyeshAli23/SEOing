@@ -11,6 +11,7 @@ from collections import defaultdict
 from io import StringIO
 
 from seo_toolkit.audit.models import Issue, Severity
+from seo_toolkit.summary import summarize
 
 _ORDER = {Severity.HIGH: 0, Severity.MEDIUM: 1, Severity.LOW: 2, Severity.INFO: 3}
 _IMPACT = {Severity.HIGH: 3, Severity.MEDIUM: 2, Severity.LOW: 1, Severity.INFO: 0}
@@ -104,6 +105,7 @@ def to_markdown(issues: list[Issue], pages_checked: int) -> str:
         lines.append("No issues found by the on-page rules.")
         return "\n".join(lines) + "\n"
 
+    lines += ["## Summary", "", summarize(issues, pages_checked), ""]
     lines += ["## Fix list", "", "| # | Impact | Effort | Pages | Rule | What to do |", "|---|---|---|---|---|---|"]
     for number, fix in enumerate(build_fix_list(issues), start=1):
         lines.append(
@@ -136,6 +138,7 @@ table { border-collapse: collapse; width: 100%; margin: 1rem 0 2rem; font-size: 
 th, td { border: 1px solid #d9e2ec; padding: .5rem .6rem; text-align: start; vertical-align: top; }
 th { background: #f0f4f8; }
 code { background: #f0f4f8; padding: .1rem .3rem; border-radius: 3px; }
+section.summary { background: #f0f4f8; padding: .75rem 1rem; border-radius: 6px; }
 .high { color: #9b1c1c; font-weight: 600; }
 .medium { color: #92400e; font-weight: 600; }
 .low { color: #334e68; }
@@ -170,6 +173,8 @@ def to_html(issues: list[Issue], pages_checked: int, lang: str = "en", direction
 
     if issues:
         fix_section = (
+            f'<section class="summary"><h2>{esc("Summary" if lang != "ar" else "الملخص")}</h2>'
+            f"<p>{esc(summarize(issues, pages_checked, lang=lang))}</p></section>"
             "<h2>Fix list</h2><table><thead><tr><th>#</th><th>Impact</th><th>Effort</th>"
             "<th>Pages</th><th>Rule</th><th>What to do</th></tr></thead><tbody>"
             + "".join(rows_fix)

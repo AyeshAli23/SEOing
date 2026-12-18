@@ -136,6 +136,8 @@ toolkit audit-file page.html --url https://example.com/page/ --html reports/page
 toolkit speed https://example.com/ --html reports/speed.html
 ```
 
+Every report starts with a short **summary** built from the audit data only: the number of issues, the number of pages, the top rule, and the pages it affects. It uses no AI model and no API key, and every number in it comes from the audit.
+
 The report opens in any browser. It starts with a **fix list**: each rule that fired, ranked by impact (high, then medium, then low), then by effort (low first), then by the number of pages affected. Each row shows the rule, the number of pages, and what to change. The effort values (low, medium, high) are estimates set per rule in `src/seo_toolkit/report.py`. They are not measured, so adjust them if they do not match your site.
 
 ## Reading the report
