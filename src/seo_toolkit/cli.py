@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import httpx
 import typer
 
 from seo_toolkit import __version__
@@ -98,3 +99,52 @@ def audit(
         report_out.write_text(report, encoding="utf-8")
     if csv_out:
         csv_out.write_text(to_csv(issues), encoding="utf-8")
+
+
+@app.command()
+def speed(
+    urls: list[str] = typer.Argument(..., help="One or more public page URLs."),
+    strategy: str = typer.Option("mobile", "--strategy", help="mobile or desktop."),
+    delay: float = typer.Option(2.0, "--delay", help="Seconds between API calls."),
+    report_out: Path | None = typer.Option(None, "--report", help="Also write the Markdown report to this file."),
+) -> None:
+    """Measure lab speed with PageSpeed Insights. Set PSI_API_KEY for a higher quota."""
+    from seo_toolkit.speed import fetch_pagespeed, parse_pagespeed, speed_issues
+
+    if strategy not in ("mobile", "desktop"):
+        raise typer.BadParameter("Use mobile or desktop.", param_hint="--strategy")
+
+    client = make_client()
+    issues: list[Issue] = []
+    lines = [
+        "# SEOing speed report",
+        "",
+        "These are lab measurements from PageSpeed Insights (Lighthouse), not real visitor data.",
+        "",
+        f"Strategy: {strategy}",
+        "",
+        "| Page | Score | LCP | CLS | TBT |",
+        "|---|---|---|---|---|",
+    ]
+    for index, url in enumerate(urls):
+        try:
+            data = fetch_pagespeed(client, url, strategy=strategy)
+        except httpx.HTTPError as error:
+            typer.echo(f"Skipped {url}: {error}", err=True)
+            continue
+        result = parse_pagespeed(data, url, strategy)
+        issues.extend(speed_issues(result))
+        score = "n/a" if result.performance_score is None else f"{round(result.performance_score * 100)}/100"
+        lcp = "n/a" if result.lcp_ms is None else f"{result.lcp_ms / 1000:.1f} s"
+        cls = "n/a" if result.cls is None else f"{result.cls:.2f}"
+        tbt = "n/a" if result.tbt_ms is None else f"{result.tbt_ms:.0f} ms"
+        lines.append(f"| {url} | {score} | {lcp} | {cls} | {tbt} |")
+        if index < len(urls) - 1:
+            polite_pause(delay)
+
+    lines += ["", "## Issues", ""]
+    lines += [f"- `{i.rule}` ({i.severity.value}) {i.url}: {i.message}" for i in issues] or ["No speed issues found."]
+    report = "\n".join(lines) + "\n"
+    typer.echo(report)
+    if report_out:
+        report_out.write_text(report, encoding="utf-8")

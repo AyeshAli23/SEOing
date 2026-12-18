@@ -71,6 +71,37 @@ toolkit audit https://example.com/ https://example.com/services/ \
   --csv issues.csv --report report.md
 ```
 
+## الأمر الثالث: فحص سرعة الصفحة
+
+يستخدم هذا الأمر واجهة PageSpeed Insights من Google، وهي تشغّل Lighthouse في بيئة اختبار.
+
+```bash
+export PSI_API_KEY="your-key"   # اختياري، يرفع الحصة اليومية
+toolkit speed https://example.com/ https://example.com/services/ --strategy mobile --report speed.md
+```
+
+الخيارات:
+
+| الخيار | الافتراضي | وظيفته |
+|---|---|---|
+| `--strategy` | `mobile` | `mobile` أو `desktop`. الجوال هو الأهم للجمهور في السعودية. |
+| `--delay` | `2.0` | الثواني بين طلبات الواجهة. |
+| `--report ملف` | بدون | حفظ تقرير Markdown. |
+
+احصل على مفتاح مجاني من Google Cloud Console (PageSpeed Insights API). بدون مفتاح تعمل الواجهة أيضا بحصة يومية صغيرة.
+
+يعرض التقرير درجة الأداء من 100، وLargest Contentful Paint (LCP)، وCumulative Layout Shift (CLS)، وTotal Blocking Time (TBT). هذه أرقام مختبرية من جهاز اختبار واحد وشبكة محاكاة، وليست ما يراه الزوار الحقيقيون. لبيانات الزوار الحقيقيين استخدم تقرير تجربة المستخدم في Chrome أو Search Console، وهما خارج الإصدار الأول.
+
+| القاعدة | الأهمية | الحد |
+|---|---|---|
+| `performance_score_poor` | عالية | الدرجة أقل من 50 |
+| `performance_score_low` | متوسطة | الدرجة أقل من 90 |
+| `lcp_slow` | متوسطة | LCP أكثر من 2.5 ثانية |
+| `lcp_poor` | عالية | LCP أكثر من 4 ثوان |
+| `cls_high` | متوسطة | CLS أكثر من 0.1 |
+| `cls_poor` | عالية | CLS أكثر من 0.25 |
+| `tbt_high` | متوسطة | TBT أكثر من 200 ملي ثانية (مؤشر مختبري للاستجابة) |
+
 ## قراءة التقرير
 
 تُرتّب المشكلات حسب الأهمية:

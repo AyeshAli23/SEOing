@@ -71,6 +71,37 @@ toolkit audit https://example.com/ https://example.com/services/ \
   --csv issues.csv --report report.md
 ```
 
+## Command 3: check page speed
+
+This uses Google's PageSpeed Insights API, which runs Lighthouse in a lab.
+
+```bash
+export PSI_API_KEY="your-key"   # optional, raises the daily quota
+toolkit speed https://example.com/ https://example.com/services/ --strategy mobile --report speed.md
+```
+
+Options:
+
+| Option | Default | What it does |
+|---|---|---|
+| `--strategy` | `mobile` | `mobile` or `desktop`. Mobile matters most for Saudi audiences. |
+| `--delay` | `2.0` | Seconds between API calls. |
+| `--report FILE` | none | Save the Markdown report. |
+
+Get a free key from Google Cloud Console (PageSpeed Insights API). Without a key the API still works, with a small daily quota.
+
+The report shows the lab score (out of 100), Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Total Blocking Time (TBT). These numbers come from one test device on a simulated network. They are not what real visitors see. For real visitor data, use the Chrome UX report or Search Console, which are outside v1.
+
+| Rule | Severity | Threshold |
+|---|---|---|
+| `performance_score_poor` | High | Score below 50 |
+| `performance_score_low` | Medium | Score below 90 |
+| `lcp_slow` | Medium | LCP over 2.5 s |
+| `lcp_poor` | High | LCP over 4 s |
+| `cls_high` | Medium | CLS over 0.1 |
+| `cls_poor` | High | CLS over 0.25 |
+| `tbt_high` | Medium | Total Blocking Time over 200 ms (lab proxy for responsiveness) |
+
 ## Reading the report
 
 Issues are grouped by severity:
