@@ -22,7 +22,7 @@ Dashboard, automatic site changes, ranking predictions, paid keyword volumes, ba
 4. Keyword ideas (Google Autocomplete) and phrase overlap across pages, Arabic and English. (done; Google Trends deferred, its library is unofficial)
 5. Reports (Markdown and HTML) with a prioritized fix list. (done; effort values are estimates per rule)
 6. Summary. Rule-based summary built from the audit data (done). The optional AI summary is not built: it needs a paid API key, and the project was asked to run without one.
-7. Portfolio: run on a public demo site, 60-second screen recording, case study README.
+7. Portfolio: run on a public demo site, case study (done, taqneen.com; speed not measured without PSI_API_KEY). The 60-second screen recording is not made.
 
 ## Definition of done per phase
 Tests pass, the README is updated, and the phase is committed.

@@ -77,3 +77,20 @@ def test_audit_file_writes_html_report(tmp_path):
     text = out.read_text(encoding="utf-8")
     assert text.startswith("<!DOCTYPE html>")
     assert "title_missing" in text
+
+
+def test_speed_report_says_when_no_page_was_measured(tmp_path, monkeypatch):
+    import httpx
+
+    import seo_toolkit.speed as speed_module
+
+    def rate_limited(*args, **kwargs):
+        raise httpx.HTTPError("429 Too Many Requests")
+
+    monkeypatch.setattr(speed_module, "fetch_pagespeed", rate_limited)
+    out = tmp_path / "speed.md"
+    result = runner.invoke(app, ["speed", "https://example.com/", "--delay", "0", "--report", str(out)])
+    assert result.exit_code == 0
+    text = out.read_text(encoding="utf-8")
+    assert "No pages were measured" in text
+    assert "No speed issues found" not in text

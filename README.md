@@ -17,7 +17,7 @@ It does not predict rankings, and it does not invent search volumes. Every numbe
 | 4 | Keyword ideas (Autocomplete) and phrase overlap across pages, Arabic and English | Done |
 | 5 | Markdown and HTML reports with a prioritized fix list | Done |
 | 6 | Summary at the top of each report, rule-based (no API key). AI summary not built | Done |
-| 7 | Demo run on a public site and a case study | Planned |
+| 7 | Demo run on a public site (taqneen.com) and a case study. Screen recording not made | Done |
 
 The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
@@ -73,3 +73,5 @@ Changes follow the rules in [CLAUDE.md](CLAUDE.md): one phase at a time, tests b
 ## License
 
 MIT
+
+Case study: [auditing taqneen.com](docs/CASE_STUDY.md), a real run with its outputs in `examples/taqneen/`.

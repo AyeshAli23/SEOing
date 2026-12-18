@@ -132,6 +132,7 @@ def speed(
         "| Page | Score | LCP | CLS | TBT |",
         "|---|---|---|---|---|",
     ]
+    measured = 0
     for index, url in enumerate(urls):
         try:
             data = fetch_pagespeed(client, url, strategy=strategy)
@@ -145,11 +146,19 @@ def speed(
         cls = "n/a" if result.cls is None else f"{result.cls:.2f}"
         tbt = "n/a" if result.tbt_ms is None else f"{result.tbt_ms:.0f} ms"
         lines.append(f"| {url} | {score} | {lcp} | {cls} | {tbt} |")
+        measured += 1
         if index < len(urls) - 1:
             polite_pause(delay)
 
+    if measured == 0:
+        lines += ["", "No pages were measured. See the messages above for the reason."]
     lines += ["", "## Issues", ""]
-    lines += [f"- `{i.rule}` ({i.severity.value}) {i.url}: {i.message}" for i in issues] or ["No speed issues found."]
+    if issues:
+        lines += [f"- `{i.rule}` ({i.severity.value}) {i.url}: {i.message}" for i in issues]
+    elif measured:
+        lines.append("No speed issues found.")
+    else:
+        lines.append("Nothing was measured, so no speed issues can be reported.")
     report = "\n".join(lines) + "\n"
     typer.echo(report)
     if report_out:

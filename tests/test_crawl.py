@@ -70,3 +70,32 @@ def test_find_broken_links_reports_404_and_unreachable():
     links = ["https://example.com/ok", "https://example.com/gone", "https://example.com/down"]
     broken = find_broken_links(client, links)
     assert broken == [("https://example.com/gone", 404), ("https://example.com/down", 0)]
+
+
+ROBOTS_WILDCARDS = """User-agent: *
+Disallow: /*.html$
+Disallow: /*?
+Disallow: /wp-admin
+Allow: /wp-admin/admin-ajax.php
+"""
+
+
+def test_wildcard_end_anchor_blocks_html_pages():
+    assert robots_allows(ROBOTS_WILDCARDS, "https://example.com/news/item.html") is False
+
+
+def test_end_anchor_does_not_block_longer_paths():
+    assert robots_allows(ROBOTS_WILDCARDS, "https://example.com/news/item.html/more") is True
+
+
+def test_wildcard_blocks_query_strings():
+    assert robots_allows(ROBOTS_WILDCARDS, "https://example.com/a?x=1") is False
+
+
+def test_longer_allow_rule_wins_over_disallow():
+    assert robots_allows(ROBOTS_WILDCARDS, "https://example.com/wp-admin/admin-ajax.php") is True
+    assert robots_allows(ROBOTS_WILDCARDS, "https://example.com/wp-admin/x") is False
+
+
+def test_normal_paths_allowed():
+    assert robots_allows(ROBOTS_WILDCARDS, "https://example.com/about/") is True
