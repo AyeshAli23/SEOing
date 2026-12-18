@@ -1,0 +1,67 @@
+# SEOing
+
+[العربية](README.ar.md)
+
+SEOing is a command-line tool for technical SEO. It audits pages, checks structured data, flags keyword problems, and produces a fix list ranked by impact and effort. It handles Arabic and English pages.
+
+It does not predict rankings, and it does not invent search volumes. Every number in a report comes from the page or API it was measured on.
+
+## Status
+
+| Phase | Scope | Status |
+|---|---|---|
+| 0 | Project setup, CLI, tests | Done |
+| 1 | On-page audit: titles, descriptions, canonicals, noindex, headings, alt text, broken links | Planned |
+| 2 | Schema checks: FAQPage, Product/Offer, Organization | Planned |
+| 3 | Speed: PageSpeed Insights and Core Web Vitals | Planned |
+| 4 | Keyword ideas and keyword-stuffing detection, Arabic and English | Planned |
+| 5 | Markdown and HTML reports with a prioritized fix list | Planned |
+| 6 | Optional AI summary, with a rule-based fallback | Planned |
+| 7 | Demo run on a public site and a case study | Planned |
+
+The full plan is in [docs/PLAN.md](docs/PLAN.md).
+
+## Install
+
+Requires Python 3.12 or newer.
+
+```bash
+git clone https://github.com/AyeshAli23/SEOing.git
+cd SEOing
+pip install -e ".[dev]"
+```
+
+## Usage
+
+```bash
+toolkit --help
+toolkit version
+```
+
+Audit commands arrive in Phase 1.
+
+## Configuration
+
+No API keys are stored in the repository. Keys are read from environment variables:
+
+| Variable | Used by | Required |
+|---|---|---|
+| `PSI_API_KEY` | PageSpeed Insights (Phase 3) | Optional, raises the daily quota |
+
+## Development
+
+```bash
+pytest
+```
+
+Changes follow the rules in [CLAUDE.md](CLAUDE.md): one phase at a time, tests before code, no invented metrics.
+
+## Limits
+
+- Audits read the HTML a page returns. Pages that build content with JavaScript may show less than a browser does.
+- Free sources do not provide reliable keyword volumes or rankings. The tool reports keyword ideas and trends, not volumes.
+- Search Console data is needed for traffic analysis, and it is not part of v1.
+
+## License
+
+MIT

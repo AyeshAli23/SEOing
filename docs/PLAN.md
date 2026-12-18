@@ -1,0 +1,28 @@
+# SEOing: plan
+
+## Goal
+A CLI that does the repetitive parts of technical SEO and writes a prioritized fix list. Honest about limits: it does not predict rankings.
+
+## Scope for v1
+- On-page audit: titles, meta descriptions, duplicate and stuffed keywords, canonicals, noindex, H1 count, image alt text, broken internal links.
+- Schema checks: FAQPage, Product/Offer, Organization (validity, types, coordinates, URLs).
+- Speed: PageSpeed Insights API (free key) or Lighthouse CLI for Core Web Vitals.
+- Keyword ideas: Google Autocomplete and Google Trends (unofficial, free). No search volume claims.
+- Report: Markdown and HTML, ranked by impact and effort.
+- Optional AI summary with a rule-based fallback.
+
+## Out of scope for v1
+Dashboard, automatic site changes, ranking predictions, paid keyword volumes, backlink analysis.
+
+## Phases
+0. Setup: repo, CLI skeleton, tests, CI. (done in this commit)
+1. On-page audit with fixture-based tests.
+2. Schema checks (extruct, free).
+3. Speed checks (PageSpeed Insights API).
+4. Keyword ideas (Autocomplete, Trends) and duplicate-keyword detection in Arabic and English.
+5. Reports (Markdown and HTML) with a prioritized fix list.
+6. Optional AI summary with fallback.
+7. Portfolio: run on a public demo site, 60-second screen recording, case study README.
+
+## Definition of done per phase
+Tests pass, the README is updated, and the phase is committed.
