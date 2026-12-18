@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from seo_toolkit.audit.models import Issue, Severity
+from seo_toolkit.audit.schema import check_schema
 from seo_toolkit.text import count_phrase
 
 TITLE_MIN, TITLE_MAX = 30, 60
@@ -112,4 +113,5 @@ def audit_html(html: str, url: str, keyword: str | None = None) -> list[Issue]:
                     f"'{keyword}' appears {hits} times in the {label}. Use varied wording.",
                 )
 
+    issues.extend(check_schema(html, url))
     return issues

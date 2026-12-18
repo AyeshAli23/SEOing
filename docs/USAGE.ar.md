@@ -100,6 +100,16 @@ toolkit audit https://example.com/ https://example.com/services/ \
 | `img_alt_missing` | منخفضة | صورة بلا سمة `alt`. |
 | `keyword_stuffing` | متوسطة | الكلمة في `--keyword` تظهر 3 مرات أو أكثر في العنوان أو الوصف أو H1. |
 | `broken_link` | متوسطة | رابط داخلي يعيد خطأ (فقط مع `--check-links`). |
+| `schema_parse_error` | عالية | كتلة JSON-LD ليست JSON صالحا (غالبا فاصلة أو قوس ناقص). |
+| `price_not_numeric` | متوسطة | سعر Offer نص، مثل جملة. استخدم رقما، أو احذف السعر واستخدم عرضا بعنوان "تواصل معنا". |
+| `faq_empty_answer` | متوسطة | سؤال في FAQPage بلا إجابة. |
+| `faq_no_questions` | متوسطة | FAQPage بلا أي أسئلة. |
+| `organization_multiple_types` | متوسطة | Organization له أكثر من @type، مثل GovernmentOrganization وOrganization. استخدم نوعا واحدا. |
+| `logo_http` | متوسطة | رابط الشعار يبدأ بـ http://. استخدم https://. |
+| `geo_not_numeric` | متوسطة | خط العرض أو الطول نص، وغالبا فيه أقواس. استخدم أرقاما مجردة. |
+| `postal_code_placeholder` | منخفضة | الرمز البريدي قيمة وهمية مثل 0000. استخدم الرمز الحقيقي. |
+
+تعمل فحوصات البيانات المنظمة تلقائيا في `audit-file` و`audit`. تقرأ كل كتلة `<script type="application/ld+json">` في الصفحة.
 
 المطابقة بالعربية تتجاهل التشكيل، وتوحّد صور الألف (أ، إ، آ تصبح ا) والياء (ى تصبح ي)، وتحسب الواو الملتصقة بالكلمة (مثل "ومنشآت").
 

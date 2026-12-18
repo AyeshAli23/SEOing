@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Schema test</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":["GovernmentOrganization","Organization"],"name":"Example",
+  "logo":"http://example.com/logo.png",
+  "address":{"@type":"PostalAddress","postalCode":"0000"},
+  "geo":{"@type":"GeoCoordinates","latitude":"(21.5085419","longitude":" 39.1727237)"}},
+ {"@type":"Service","name":"Tracking",
+  "offers":{"@type":"Offer","price":"تتوفر الخدمة وفق احتياجات المنشأة"}},
+ {"@type":"FAQPage","mainEntity":[
+   {"@type":"Question","name":"What is it?","acceptedAnswer":{"@type":"Answer","text":"A tracking service."}},
+   {"@type":"Question","name":"How much?","acceptedAnswer":{"@type":"Answer","text":""}}
+ ]}
+]}
+</script>
+</head>
+<body><h1>Schema</h1></body>
+</html>

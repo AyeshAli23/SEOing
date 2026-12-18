@@ -100,6 +100,16 @@ Each row names the page, the rule (for example `title_missing`), and the detail.
 | `img_alt_missing` | Low | An image has no `alt` attribute. |
 | `keyword_stuffing` | Medium | The `--keyword` phrase appears 3 or more times in the title, description or H1. |
 | `broken_link` | Medium | An internal link returns an error (only with `--check-links`). |
+| `schema_parse_error` | High | A JSON-LD block is not valid JSON (usually a missing comma or brace). |
+| `price_not_numeric` | Medium | An Offer price is text, such as a sentence. Use a number, or remove the price and use a "contact us" offer. |
+| `faq_empty_answer` | Medium | A FAQPage question has an empty answer. |
+| `faq_no_questions` | Medium | A FAQPage has no questions. |
+| `organization_multiple_types` | Medium | An Organization has more than one @type, such as GovernmentOrganization and Organization. Use one. |
+| `logo_http` | Medium | The logo URL starts with http://. Use https://. |
+| `geo_not_numeric` | Medium | Latitude or longitude is text, often with brackets. Use plain numbers. |
+| `postal_code_placeholder` | Low | The postal code is a placeholder such as 0000. Use the real code. |
+
+Schema checks run automatically in both `audit-file` and `audit`. They read every `<script type="application/ld+json">` block on the page.
 
 Arabic matching ignores diacritics, unifies alef forms (أ, إ, آ to ا) and ى to ي, and counts "و" attached to a word (for example "ومنشآت").
 
