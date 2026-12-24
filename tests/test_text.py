@@ -8,7 +8,7 @@ def test_normalize_removes_diacritics_and_unifies_alef():
 
 def test_normalize_unifies_alef_maqsura_and_tatweel():
     assert normalize("مستشفى") == normalize("مستشفي")
-    assert normalize("تـقـنـين") == "تقنين"
+    assert normalize("تـقـريـر") == "تقرير"
 
 
 def test_count_phrase_matches_whole_words_only():

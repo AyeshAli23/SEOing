@@ -23,7 +23,7 @@ Dashboard, automatic site changes, ranking predictions, paid keyword volumes, ba
 5. Reports (Markdown and HTML) with a prioritized fix list. (done; effort values are estimates per rule)
 6. Summary. Rule-based summary built from the audit data (done). The optional AI summary is not built: it needs a paid API key, and the project was asked to run without one.
 8. Local website: the four tools in a browser (toolkit serve). Done; it is meant for your own machine. Hosting it publicly needs rate limits and authentication first.
-7. Portfolio: run on a public demo site, case study (done, taqneen.com; speed not measured without PSI_API_KEY). The 60-second screen recording is not made.
+7. Portfolio: run on a public demo site (done; speed not measured without PSI_API_KEY). The 60-second screen recording is not made.
 
 ## Definition of done per phase
 Tests pass, the README is updated, and the phase is committed.
